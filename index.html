@@ -1,0 +1,721 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS GAMES 5.0</title>
+<style>
+:root{
+ --bg:#090909;--panel:#151515;--panel2:#202020;--text:#f6f6f6;
+ --muted:#aaa;--red:#ed252f;--red2:#9f101b;--border:#303030;
+ --shadow:0 12px 35px #0007;
+}
+body.light{
+ --bg:#f1f1f1;--panel:#fff;--panel2:#e8e8e8;--text:#171717;
+ --muted:#555;--border:#ddd;--shadow:0 10px 25px #0001;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:.2s}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
+.nav{max-width:1250px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-weight:1000;font-size:23px;letter-spacing:1px}
+.logo span{color:var(--red)}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{font-size:13px;color:var(--muted)}
+nav a:hover{color:var(--red)}
+.container{max-width:1250px;margin:auto;padding:0 20px}
+.btn{background:var(--red);color:white;border:0;border-radius:7px;padding:11px 16px;font-weight:bold;transition:.2s}
+.btn:hover{background:#ff3944;transform:translateY(-2px)}
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.btn.danger{background:#6d1018}
+.btn.small{font-size:12px;padding:8px 11px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.hero{min-height:490px;display:flex;align-items:center;background:radial-gradient(ellipse at 80% 40%,#a9101e55,transparent 48%),linear-gradient(120deg,#130809,#090909 60%);border-bottom:1px solid var(--border)}
+.hero-content{max-width:730px;padding:75px 0}
+.tag{display:inline-block;background:#ed252f20;color:#ff747b;padding:6px 11px;border-radius:20px;font-size:11px;font-weight:bold;letter-spacing:1px}
+h1{font-size:clamp(42px,7vw,78px);line-height:1;margin:18px 0}
+.red{color:var(--red)}
+.hero p{color:#bbb;max-width:580px;line-height:1.7;margin-bottom:25px}
+section{padding:58px 0}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin-bottom:23px}
+.heading h2{margin:0 0 5px;font-size:27px}
+.heading p{margin:0;color:var(--muted);font-size:13px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+input,textarea,select{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--text);width:100%;min-width:0}
+input:focus,textarea:focus,select:focus{outline:1px solid var(--red)}
+.toolbar input{flex:1;min-width:190px}
+.toolbar select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:.22s}
+.card:hover{transform:translateY(-5px);border-color:var(--red);box-shadow:var(--shadow)}
+.cover{height:155px;display:grid;place-items:center;font-size:53px;background:linear-gradient(140deg,#42151b,#171717);position:relative}
+.cover small{position:absolute;left:10px;top:10px;background:#000b;color:white;padding:5px 8px;border-radius:5px;font-size:10px}
+.info{padding:14px}
+.info h3{margin:0 0 7px;font-size:17px}
+.info p{color:var(--muted);font-size:13px;min-height:39px;margin:7px 0}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+.price{font-weight:bold;color:#ff5c64}
+.oldprice{text-decoration:line-through;color:var(--muted);font-size:11px;margin-right:5px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.empty{grid-column:1/-1;padding:28px;text-align:center;background:var(--panel);border-radius:10px;color:var(--muted)}
+.featured{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.feature{padding:30px;border:1px solid var(--border);border-radius:13px;background:linear-gradient(125deg,#4b1118,#181313)}
+.feature h3{font-size:28px;margin:12px 0}
+.feature p{color:#ddd;max-width:450px}
+.feature-side{padding:25px;border:1px solid var(--border);border-radius:13px;background:var(--panel)}
+.feature-side h3{margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px;text-align:center}
+.stat strong{display:block;font-size:29px;color:var(--red)}
+.stat span{font-size:12px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:21px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.form{display:grid;gap:11px}
+.form textarea{min-height:100px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-grid .full{grid-column:1/-1}
+.profile{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.avatar{height:65px;width:65px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f22,#6d1018);font-size:30px}
+.progress{height:9px;background:var(--panel2);border-radius:20px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:var(--red);width:0}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.achievement{padding:12px;background:var(--panel2);border-radius:9px;font-size:13px}
+.review{padding:15px;border-bottom:1px solid var(--border)}
+.review:last-child{border:0}
+.review p{color:var(--muted);font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:40;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modal-box{width:100%;max-width:560px;max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:23px;position:relative}
+.close{position:absolute;right:13px;top:10px;background:none;border:0;color:var(--text);font-size:27px}
+.modal-cover{height:150px;display:grid;place-items:center;font-size:60px;background:linear-gradient(135deg,#4b1118,#191919);border-radius:10px;margin-bottom:15px}
+.stars{color:#ffc64d;font-size:20px;letter-spacing:2px}
+.admin-list{display:grid;gap:9px;margin-top:15px}
+.admin-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px;background:var(--panel2);border-radius:8px}
+.admin-row span{font-size:14px;font-weight:bold}
+#toast{position:fixed;bottom:20px;right:20px;background:#321116;color:white;padding:14px 18px;border:1px solid var(--red);border-radius:9px;display:none;z-index:80;max-width:90%}
+footer{padding:27px 0;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
+.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.notice{color:var(--muted);font-size:12px;line-height:1.6}
+hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid,.two-col,.featured,.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}nav{gap:9px}nav a{font-size:11px}.hero{min-height:400px}section{padding:42px 0}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="nav">
+ <a class="logo" href="#inicio">NEXUS <span>GAMES</span></a>
+ <nav>
+  <a href="#inicio">Inicio</a><a href="#tienda">Tienda</a>
+  <a href="#favoritos">Favoritos</a><a href="#comunidad">Comunidad</a>
+  <a href="#perfil">Perfil</a><a href="#admin">Admin</a>
+ </nav>
+ <button class="btn small" id="themeButton">Cambiar tema</button>
+</div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+ <div class="container hero-content">
+  <span class="tag">NEXUS GAMES 5.0 · GAMING EXPERIENCE</span>
+  <h1>JUGÁ SIN<br><span class="red">LÍMITES.</span></h1>
+  <p>Descubrí nuevos mundos, explorá videojuegos y formá parte del universo NEXUS GAMES. Tu próxima aventura comienza acá.</p>
+  <a href="#tienda" class="btn">EXPLORAR TIENDA</a>
+  <a href="#perfil" class="btn secondary">MI PERFIL</a>
+ </div>
+</section>
+
+<section>
+<div class="container">
+ <div class="featured">
+  <div class="feature">
+   <span class="tag">DESTACADO</span>
+   <h3>Cyber Battle</h3>
+   <p>Una aventura futurista llena de acción, tecnología y desafíos.</p>
+   <button class="btn" id="featuredButton">VER JUEGO</button>
+  </div>
+  <div class="feature-side">
+   <span class="tag">NEXUS NEWS</span>
+   <h3>Un universo de posibilidades</h3>
+   <p class="notice">Descubrí proyectos, puntuá tus favoritos y compartí tus opiniones.</p>
+   <a class="btn secondary" href="#noticias">LEER NOVEDADES</a>
+  </div>
+ </div>
+</div>
+</section>
+
+<section id="tienda">
+<div class="container">
+ <div class="heading">
+  <div><h2>TIENDA <span class="red">NEXUS</span></h2><p>Explorá nuestro catálogo de videojuegos.</p></div>
+  <span class="tag" id="totalGames">0 JUEGOS</span>
+ </div>
+ <div class="toolbar">
+  <input id="search" type="search" placeholder="Buscar videojuegos...">
+  <select id="category">
+   <option>Todos</option><option>Acción</option><option>Terror</option>
+   <option>Carreras</option><option>Aventura</option>
+   <option>Estrategia</option><option>Ciencia ficción</option>
+  </select>
+  <select id="sort">
+   <option value="name">Nombre</option>
+   <option value="price">Precio menor</option>
+   <option value="rating">Mejor puntuados</option>
+  </select>
+ </div>
+ <div class="grid" id="gamesGrid"></div>
+</div>
+</section>
+
+<section id="favoritos">
+<div class="container">
+ <div class="heading"><div><h2>MI LISTA DE DESEOS</h2><p>Los juegos que guardaste.</p></div></div>
+ <div class="grid" id="favoritesGrid"></div>
+</div>
+</section>
+
+<section id="estadisticas">
+<div class="container">
+ <div class="heading"><div><h2>NEXUS EN NÚMEROS</h2><p>Estadísticas de este catálogo local.</p></div></div>
+ <div class="stats">
+  <div class="stat"><strong id="statGames">0</strong><span>Videojuegos</span></div>
+  <div class="stat"><strong id="statFavorites">0</strong><span>Favoritos</span></div>
+  <div class="stat"><strong id="statReviews">0</strong><span>Reseñas</span></div>
+  <div class="stat"><strong id="statNews">0</strong><span>Noticias</span></div>
+ </div>
+</div>
+</section>
+
+<section id="perfil">
+<div class="container">
+ <div class="heading"><div><h2>PERFIL GAMER</h2><p>Tu espacio personal en NEXUS.</p></div></div>
+ <div class="panel" id="profilePanel"></div>
+ <p class="notice">El perfil se guarda en este navegador. No es una cuenta online.</p>
+</div>
+</section>
+
+<section id="comunidad">
+<div class="container">
+ <div class="heading"><div><h2>COMUNIDAD</h2><p>Compartí tu opinión sobre los videojuegos.</p></div></div>
+ <div class="two-col">
+  <div class="panel">
+   <h3>Escribir una reseña</h3>
+   <form class="form" id="reviewForm">
+    <select id="reviewGame" required></select>
+    <select id="reviewScore" required>
+     <option value="5">★★★★★ - Excelente</option>
+     <option value="4">★★★★ - Muy bueno</option>
+     <option value="3">★★★ - Bueno</option>
+     <option value="2">★★ - Regular</option>
+     <option value="1">★ - No me gustó</option>
+    </select>
+    <textarea id="reviewText" placeholder="Escribí tu opinión..." required maxlength="500"></textarea>
+    <button class="btn">PUBLICAR RESEÑA</button>
+   </form>
+  </div>
+  <div class="panel">
+   <h3>Últimas reseñas</h3>
+   <div id="reviewsList"></div>
+  </div>
+ </div>
+</div>
+</section>
+
+<section id="noticias">
+<div class="container">
+ <div class="heading"><div><h2>NEXUS NEWS</h2><p>Noticias y novedades.</p></div></div>
+ <div class="grid" id="newsGrid"></div>
+</div>
+</section>
+
+<section id="admin">
+<div class="container">
+ <div class="heading">
+  <div><h2>ADMINISTRACIÓN</h2><p>Gestioná el catálogo y las noticias.</p></div>
+  <span class="tag">PANEL LOCAL</span>
+ </div>
+ <div class="panel">
+  <h3 id="gameFormTitle">Agregar videojuego</h3>
+  <form id="gameForm" class="form">
+   <div class="form-grid">
+    <input id="gameName" placeholder="Nombre del videojuego" maxlength="50" required>
+    <select id="gameCategory" required>
+     <option value="">Categoría</option>
+     <option>Acción</option><option>Terror</option><option>Carreras</option>
+     <option>Aventura</option><option>Estrategia</option><option>Ciencia ficción</option>
+    </select>
+    <input id="gameEmoji" placeholder="Emoji (ejemplo 🎮)" maxlength="8">
+    <input id="gamePrice" type="number" min="0" max="999999" placeholder="Precio ficticio" required>
+    <input id="gameDiscount" type="number" min="0" max="90" placeholder="Descuento % (0 a 90)">
+    <input id="gameCover" placeholder="Color hexadecimal opcional (#aa1122)" maxlength="7">
+    <textarea class="full" id="gameDescription" placeholder="Descripción" maxlength="300" required></textarea>
+   </div>
+   <div class="form-actions">
+    <button class="btn">GUARDAR JUEGO</button>
+    <button class="btn secondary" type="button" id="cancelGame" hidden>Cancelar</button>
+   </div>
+  </form>
+  <hr>
+  <h3>Administrar videojuegos</h3>
+  <div class="admin-list" id="adminGames"></div>
+ </div>
+
+ <div style="height:20px"></div>
+ <div class="panel">
+  <h3>Administrar noticias</h3>
+  <form class="form" id="newsForm">
+   <input id="newsTitle" placeholder="Título de la noticia" maxlength="70" required>
+   <textarea id="newsBody" placeholder="Contenido de la noticia" maxlength="500" required></textarea>
+   <button class="btn">PUBLICAR NOTICIA</button>
+  </form>
+  <div class="admin-list" id="adminNews"></div>
+ </div>
+ <p class="notice">Este panel es una demostración sin contraseña. No lo publiques como administración privada.</p>
+</div>
+</section>
+
+<section id="contacto">
+<div class="container">
+ <div class="heading"><div><h2>CONTACTO</h2><p>Mandanos un mensaje.</p></div></div>
+ <div class="panel">
+  <form id="contactForm" class="form">
+   <input id="contactName" placeholder="Tu nombre" maxlength="60" required>
+   <input id="contactEmail" type="email" placeholder="Tu correo" maxlength="120" required>
+   <textarea id="contactMessage" placeholder="Tu mensaje..." maxlength="1500" required></textarea>
+   <button class="btn">PREPARAR CORREO</button>
+  </form>
+  <p class="notice">El botón abre tu aplicación de correo. No envía el mensaje automáticamente.</p>
+ </div>
+</div>
+</section>
+</main>
+
+<footer><div class="container footer">
+ <span>© 2027 NEXUS GAMES · Proyecto de demostración.</span>
+ <span>NEGRO · ROJO · GAMING</span>
+</div></footer>
+
+<div class="modal" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-box">
+  <button class="close" id="closeModal" aria-label="Cerrar">×</button>
+  <div class="modal-cover" id="modalCover">🎮</div>
+  <span class="tag" id="modalCategory"></span>
+  <h2 id="modalTitle"></h2>
+  <p id="modalDescription"></p>
+  <p id="modalPrice" class="price"></p>
+  <div id="modalRating" class="stars"></div>
+  <p id="modalRatingText" class="notice"></p>
+  <hr>
+  <label for="scoreInput">Tu puntuación</label>
+  <select id="scoreInput">
+   <option value="5">★★★★★</option><option value="4">★★★★</option>
+   <option value="3">★★★</option><option value="2">★★</option><option value="1">★</option>
+  </select>
+  <button class="btn" id="rateButton">PUNTUAR</button>
+  <button class="btn secondary" id="favoriteButton">♡ FAVORITO</button>
+  <button class="btn secondary" id="demoBuyButton">COMPRA DE DEMOSTRACIÓN</button>
+  <p class="notice">La compra es simulada y no procesa pagos.</p>
+ </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+
+const KEY="nexus50_data";
+const PROFILE="nexus50_profile";
+const THEME="nexus50_theme";
+const initial=[
+ ["Cyber Battle","Acción","🤖","Una aventura futurista llena de acción.",1200,20],
+ ["Dark Shadows","Terror","🌑","Explorá lugares misteriosos.",900,0],
+ ["Speed Legends","Carreras","🏎️","Competí en circuitos increíbles.",1500,15],
+ ["Lost Island","Aventura","🏝️","Descubrí una isla desconocida.",800,0],
+ ["Warzone X","Acción","⚔️","Una aventura llena de desafíos.",1800,10],
+ ["Nightmare House","Terror","🏚️","Una casa misteriosa esconde secretos.",700,0],
+ ["Turbo Rush","Carreras","🏁","Carreras y velocidad.",1100,10],
+ ["Jungle Quest","Aventura","🌴","Una expedición por la jungla.",950,0],
+ ["Neon Fighters","Acción","🥊","Combates en una ciudad de neón.",1300,0],
+ ["The Last Signal","Ciencia ficción","📡","Una misteriosa señal espacial.",1400,20],
+ ["Drift Masters","Carreras","🚘","Dominá curvas y recorridos.",1200,0],
+ ["Crystal World","Aventura","💎","Un mundo fantástico.",850,0],
+ ["Space Frontier","Ciencia ficción","🚀","Viajá por el espacio.",1600,15],
+ ["Zombie District","Terror","🧟","Una ciudad llena de misterios.",1000,0],
+ ["Empire Builder","Estrategia","🏰","Construí y administrá un imperio.",1250,0],
+ ["Mecha Storm","Acción","🦾","Robots gigantes y tecnología.",1750,10],
+ ["Ocean Explorer","Aventura","🌊","Descubrí los secretos del océano.",750,0],
+ ["Galaxy Tactics","Estrategia","🌌","Estrategia en una galaxia.",1300,0],
+ ["Street Velocity","Carreras","🏍️","Competí en recorridos urbanos.",950,5],
+ ["Phantom Code","Ciencia ficción","👾","Un misterio digital.",1150,0]
+].map((x,i)=>({
+ id:"initial_"+i,name:x[0],category:x[1],emoji:x[2],description:x[3],
+ price:x[4],discount:x[5],color:"#7d171d",rating:0,votes:0
+}));
+
+function read(key,fallback){
+ try{
+  const x=localStorage.getItem(key);
+  return x===null?fallback:JSON.parse(x);
+ }catch(e){return fallback}
+}
+function write(key,value){
+ try{localStorage.setItem(key,JSON.stringify(value));return true}
+ catch(e){toast("No se pudo guardar en este navegador.");return false}
+}
+let saved=read(KEY,null);
+let games=Array.isArray(saved?.games)?saved.games:initial.map(x=>({...x}));
+let favorites=Array.isArray(saved?.favorites)?saved.favorites:[];
+let reviews=Array.isArray(saved?.reviews)?saved.reviews:[];
+let news=Array.isArray(saved?.news)?saved.news:[
+ {id:"news1",title:"Bienvenidos a NEXUS GAMES",body:"Nuestra plataforma de videojuegos sigue creciendo."},
+ {id:"news2",title:"Nuevos proyectos",body:"Estamos preparando nuevos mundos y aventuras."}
+];
+let player=read(PROFILE,"");
+let editing=null;
+let selected=null;
+let experience=Number(read("nexus50_xp",0))||0;
+const $=id=>document.getElementById(id);
+
+function toast(message){
+ const t=$("toast");t.textContent=message;t.style.display="block";
+ clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display="none",2800);
+}
+function persist(){
+ return write(KEY,{games,favorites,reviews,news});
+}
+function price(game){
+ return Math.round(game.price*(1-(game.discount||0)/100));
+}
+function avg(game){return Number(game.rating)||0}
+function makeButton(text,cls,fn){
+ const b=document.createElement("button");b.type="button";b.className=cls;
+ b.textContent=text;b.addEventListener("click",fn);return b;
+}
+
+function card(game){
+ const article=document.createElement("article");article.className="card";
+ const cover=document.createElement("div");cover.className="cover";
+ cover.style.background=`linear-gradient(140deg,${safeColor(game.color)},#171717)`;
+ cover.textContent=game.emoji||"🎮";
+ if(game.discount){
+  const discount=document.createElement("small");discount.textContent="-"+game.discount+"%";cover.append(discount);
+ }
+ const info=document.createElement("div");info.className="info";
+ const title=document.createElement("h3");title.textContent=game.name;
+ const desc=document.createElement("p");desc.textContent=game.description;
+ const meta=document.createElement("div");meta.className="meta";
+ const cat=document.createElement("span");cat.className="tag";cat.textContent=game.category;
+ const cost=document.createElement("span");cost.className="price";
+ cost.textContent="$"+price(game).toLocaleString("es-AR");
+ if(game.discount){
+  const old=document.createElement("span");old.className="oldprice";old.textContent="$"+game.price.toLocaleString("es-AR");
+  cost.prepend(old);
+ }
+ meta.append(cat,cost);
+ const actions=document.createElement("div");actions.className="actions";
+ actions.append(
+  makeButton("VER MÁS","btn small",()=>openGame(game.id)),
+  makeButton(favorites.includes(game.id)?"♥":"♡","btn secondary small",()=>toggleFavorite(game.id))
+ );
+ info.append(title,desc,meta,actions);article.append(cover,info);return article;
+}
+function safeColor(color){
+ return /^#[0-9a-fA-F]{6}$/.test(color||"")?color:"#7d171d";
+}
+
+function renderGames(){
+ const term=$("search").value.toLowerCase().trim();
+ const cat=$("category").value;
+ let result=games.filter(g=>g.name.toLowerCase().includes(term)&&
+ (cat==="Todos"||g.category===cat));
+ if($("sort").value==="price")result.sort((a,b)=>price(a)-price(b));
+ if($("sort").value==="rating")result.sort((a,b)=>avg(b)-avg(a));
+ if($("sort").value==="name")result.sort((a,b)=>a.name.localeCompare(b.name));
+ const grid=$("gamesGrid");grid.replaceChildren();
+ if(!result.length)empty(grid,"No encontramos videojuegos.");
+ else result.forEach(g=>grid.append(card(g)));
+ $("totalGames").textContent=games.length+" JUEGOS";
+ renderFavorites();renderAdminGames();renderReviewOptions();renderStats();
+}
+function empty(parent,text){
+ const el=document.createElement("div");el.className="empty";el.textContent=text;parent.append(el);
+}
+function renderFavorites(){
+ const grid=$("favoritesGrid");grid.replaceChildren();
+ const list=games.filter(g=>favorites.includes(g.id));
+ if(!list.length)empty(grid,"Todavía no guardaste favoritos.");
+ else list.forEach(g=>grid.append(card(g)));
+}
+function toggleFavorite(id){
+ const old=[...favorites];
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ if(!persist()){favorites=old;return}
+ renderGames();
+ if(selected===id)updateFavoriteButton();
+ toast(favorites.includes(id)?"Guardado en favoritos.":"Quitado de favoritos.");
+}
+
+function openGame(id){
+ const g=games.find(x=>x.id===id);if(!g)return;
+ selected=id;
+ $("modalCover").textContent=g.emoji||"🎮";
+ $("modalCover").style.background=`linear-gradient(140deg,${safeColor(g.color)},#171717)`;
+ $("modalCategory").textContent=g.category;
+ $("modalTitle").textContent=g.name;
+ $("modalDescription").textContent=g.description;
+ $("modalPrice").textContent="Precio ficticio: $"+price(g).toLocaleString("es-AR");
+ $("modalRating").textContent=avg(g)?"★".repeat(Math.round(avg(g)))+"☆".repeat(5-Math.round(avg(g))):"☆☆☆☆☆";
+ $("modalRatingText").textContent=g.votes?avg(g).toFixed(1)+"/5 · "+g.votes+" puntuaciones":"Sin puntuaciones todavía.";
+ updateFavoriteButton();
+ $("gameModal").classList.add("show");
+ $("closeModal").focus();
+}
+function updateFavoriteButton(){
+ $("favoriteButton").textContent=favorites.includes(selected)?"♥ QUITAR FAVORITO":"♡ AGREGAR FAVORITO";
+}
+function closeModal(){$("gameModal").classList.remove("show");selected=null}
+$("closeModal").addEventListener("click",closeModal);
+$("gameModal").addEventListener("click",e=>{if(e.target===$("gameModal"))closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+$("favoriteButton").addEventListener("click",()=>{if(selected)toggleFavorite(selected)});
+$("featuredButton").addEventListener("click",()=>openGame("initial_0"));
+$("search").addEventListener("input",renderGames);
+$("category").addEventListener("change",renderGames);
+$("sort").addEventListener("change",renderGames);
+
+$("rateButton").addEventListener("click",()=>{
+ const g=games.find(x=>x.id===selected);if(!g)return;
+ const score=Number($("scoreInput").value);
+ g.rating=(avg(g)*Number(g.votes||0)+score)/(Number(g.votes||0)+1);
+ g.votes=Number(g.votes||0)+1;
+ experience+=10;write("nexus50_xp",experience);
+ if(!persist())return;
+ renderGames();openGame(g.id);renderProfile();
+ toast("¡Puntuación guardada! +10 XP");
+});
+$("demoBuyButton").addEventListener("click",()=>{
+ if(!selected)return;
+ const g=games.find(x=>x.id===selected);if(!g)return;
+ toast("Compra de demostración: no se realizó ningún pago.");
+});
+
+function renderStats(){
+ $("statGames").textContent=games.length;
+ $("statFavorites").textContent=favorites.length;
+ $("statReviews").textContent=reviews.length;
+ $("statNews").textContent=news.length;
+}
+
+/* Perfil y experiencia */
+function renderProfile(){
+ const panel=$("profilePanel");panel.replaceChildren();
+ if(!player){
+  const title=document.createElement("h3");title.textContent="Creá tu perfil gamer";
+  const input=document.createElement("input");input.id="playerName";input.maxLength=30;input.placeholder="Tu nombre de jugador";
+  const button=makeButton("GUARDAR PERFIL","btn",()=>{
+   const name=input.value.trim();
+   if(name.length<2){toast("Escribí al menos 2 caracteres.");return}
+   if(write(PROFILE,name)){player=name;renderProfile();toast("¡Perfil creado!")}
+  });
+  panel.append(title,input,button);return;
+ }
+ const level=Math.floor(experience/100)+1;
+ const current=experience%100;
+ const profile=document.createElement("div");profile.className="profile";
+ const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent="🎮";
+ const details=document.createElement("div");
+ const title=document.createElement("h3");title.textContent=player;
+ const subtitle=document.createElement("p");subtitle.className="notice";subtitle.textContent="Nivel "+level+" · "+experience+" XP";
+ details.append(title,subtitle);profile.append(avatar,details);panel.append(profile);
+ const progress=document.createElement("div");progress.className="progress";
+ const bar=document.createElement("div");bar.style.width=current+"%";progress.append(bar);
+ const caption=document.createElement("p");caption.className="notice";caption.textContent=current+"/100 XP para el próximo nivel.";
+ panel.append(progress,caption);
+ const badges=document.createElement("div");badges.className="badges";
+ const achievements=[
+  ["🎮","Primer perfil",!!player],
+  ["♥","Coleccionista",favorites.length>=3],
+  ["⭐","Crítico",reviews.length>=1],
+  ["🏆","Explorador",experience>=100]
+ ];
+ achievements.forEach(([emoji,name,earned])=>{
+  const b=document.createElement("span");b.className="achievement";
+  b.textContent=emoji+" "+name+(earned?" ✓":" 🔒");badges.append(b);
+ });
+ panel.append(badges);
+ panel.append(makeButton("CAMBIAR NOMBRE","btn secondary",()=>{
+  if(confirm("¿Cambiar tu nombre de jugador?")){
+   localStorage.removeItem(PROFILE);player="";renderProfile();
+  }
+ }));
+}
+
+/* Reseñas */
+function renderReviewOptions(){
+ const select=$("reviewGame");const previous=select.value;
+ select.replaceChildren();
+ games.forEach(g=>{
+  const option=document.createElement("option");option.value=g.id;option.textContent=g.name;select.append(option);
+ });
+ if(games.some(g=>g.id===previous))select.value=previous;
+}
+$("reviewForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!player){toast("Primero creá tu perfil gamer.");$("perfil").scrollIntoView();return}
+ const game=games.find(g=>g.id===$("reviewGame").value);
+ const text=$("reviewText").value.trim();
+ if(!game||text.length<3){toast("Escribí una reseña más completa.");return}
+ reviews.unshift({
+  id:"review_"+Date.now(),name:player,game:game.name,
+  score:Number($("reviewScore").value),text,date:new Date().toLocaleDateString("es-AR")
+ });
+ if(!persist())return;
+ $("reviewText").value="";experience+=5;write("nexus50_xp",experience);
+ renderReviews();renderStats();renderProfile();
+ toast("Reseña publicada. +5 XP");
+});
+function renderReviews(){
+ const list=$("reviewsList");list.replaceChildren();
+ if(!reviews.length){empty(list,"Todavía no hay reseñas.");return}
+ reviews.slice(0,15).forEach(r=>{
+  const item=document.createElement("div");item.className="review";
+  const title=document.createElement("strong");title.textContent=r.game+" · "+r.name;
+  const stars=document.createElement("div");stars.className="stars";stars.textContent="★".repeat(Math.max(1,Math.min(5,Number(r.score)||1)));
+  const text=document.createElement("p");text.textContent=r.text;
+  const date=document.createElement("small");date.className="notice";date.textContent=r.date||"";
+  item.append(title,stars,text,date);list.append(item);
+ });
+}
+
+/* Administración de videojuegos */
+$("gameForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=$("gameName").value.trim(),category=$("gameCategory").value;
+ const description=$("gameDescription").value.trim();
+ const priceValue=Number($("gamePrice").value);
+ const discount=Math.min(90,Math.max(0,Number($("gameDiscount").value)||0));
+ const emoji=$("gameEmoji").value.trim()||"🎮";
+ const color=$("gameCover").value.trim()||"#7d171d";
+ if(name.length<2||!category||description.length<3||!Number.isFinite(priceValue)||priceValue<0||priceValue>999999){
+  toast("Revisá los datos del videojuego.");return;
+ }
+ if(!/^#[0-9a-fA-F]{6}$/.test(color)){
+  toast("El color debe tener formato #RRGGBB.");return;
+ }
+ if(editing){
+  const g=games.find(x=>x.id===editing);if(!g)return;
+  Object.assign(g,{name,category,description,price:priceValue,discount,emoji,color});
+ }else{
+  games.push({id:"custom_"+Date.now(),name,category,description,price:priceValue,discount,emoji,color,rating:0,votes:0});
+ }
+ if(!persist())return;
+ resetGameForm();renderGames();toast("Videojuego guardado correctamente.");
+});
+let editing=null;
+function resetGameForm(){
+ editing=null;$("gameForm").reset();$("gameFormTitle").textContent="Agregar videojuego";$("cancelGame").hidden=true;
+}
+$("cancelGame").addEventListener("click",resetGameForm);
+function renderAdminGames(){
+ const list=$("adminGames");list.replaceChildren();
+ games.forEach(g=>{
+  const row=document.createElement("div");row.className="admin-row";
+  const label=document.createElement("span");label.textContent=g.emoji+" "+g.name;
+  const actions=document.createElement("div");actions.style.display="flex";actions.style.gap="7px";
+  actions.append(
+   makeButton("Editar","btn secondary small",()=>editGame(g.id)),
+   makeButton("Eliminar","btn danger small",()=>deleteGame(g.id))
+  );
+  row.append(label,actions);list.append(row);
+ });
+}
+function editGame(id){
+ const g=games.find(x=>x.id===id);if(!g)return;
+ editing=id;
+ $("gameName").value=g.name;$("gameCategory").value=g.category;
+ $("gameEmoji").value=g.emoji;$("gamePrice").value=g.price;
+ $("gameDiscount").value=g.discount||0;$("gameCover").value=g.color||"#7d171d";
+ $("gameDescription").value=g.description;
+ $("gameFormTitle").textContent="Editar videojuego";
+ $("cancelGame").hidden=false;$("admin").scrollIntoView({behavior:"smooth"});
+}
+function deleteGame(id){
+ const g=games.find(x=>x.id===id);if(!g)return;
+ if(!confirm("¿Eliminar "+g.name+"?"))return;
+ const oldGames=games,oldFavorites=favorites;
+ games=games.filter(x=>x.id!==id);favorites=favorites.filter(x=>x!==id);
+ if(!persist()){games=oldGames;favorites=oldFavorites;return}
+ if(editing===id)resetGameForm();
+ renderGames();renderReviews();toast("Videojuego eliminado.");
+}
+
+/* Noticias */
+$("newsForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const title=$("newsTitle").value.trim(),body=$("newsBody").value.trim();
+ if(title.length<3||body.length<3){toast("Completá la noticia.");return}
+ news.unshift({id:"news_"+Date.now(),title,body});
+ if(!persist())return;
+ $("newsForm").reset();renderNews();renderStats();toast("Noticia publicada.");
+});
+function renderNews(){
+ const grid=$("newsGrid");grid.replaceChildren();
+ if(!news.length)empty(grid,"Todavía no hay noticias.");
+ news.forEach(n=>{
+  const box=document.createElement("article");box.className="card";
+  const info=document.createElement("div");info.className="info";
+  const title=document.createElement("h3");title.textContent="📰 "+n.title;
+  const body=document.createElement("p");body.textContent=n.body;
+  info.append(title,body);box.append(info);grid.append(box);
+ });
+ const admin=$("adminNews");admin.replaceChildren();
+ news.forEach(n=>{
+  const row=document.createElement("div");row.className="admin-row";
+  const title=document.createElement("span");title.textContent=n.title;
+  row.append(title,makeButton("Eliminar","btn danger small",()=>{
+   if(!confirm("¿Eliminar esta noticia?"))return;
+   news=news.filter(x=>x.id!==n.id);
+   if(persist()){renderNews();renderStats();toast("Noticia eliminada.")}
+  }));
+  admin.append(row);
+ });
+}
+
+/* Tema visual */
+function setTheme(theme){
+ document.body.classList.toggle("light",theme==="light");
+ $("themeButton").textContent=theme==="light"?"MODO OSCURO":"MODO CLARO";
+}
+let theme=read(THEME,"dark");
+if(theme!=="light")theme="dark";
+setTheme(theme);
+$("themeButton").addEventListener("click",()=>{
+ theme=theme==="dark"?"light":"dark";
+ write(THEME,theme);setTheme(theme);
+});
+
+/* Contacto */
+$("contactForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=$("contactName").value.trim();
+ const email=$("contactEmail").value.trim();
+ const message=$("contactMessage").value.trim();
+ const subject=encodeURIComponent("Contacto NEXUS GAMES");
+ const body=encodeURIComponent("Nombre: "+name+"\nCorreo: "+email+"\n\n"+message);
+ location.href="mailto:boemisanti5@gmail.com?subject="+subject+"&body="+body;
+});
+
+renderGames();
+renderReviews();
+renderNews();
+renderProfile();
+</script>
+</body>
+</html>
