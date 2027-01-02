@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,6 +6,11 @@
 <meta name="theme-color" content="#090909">
 <meta name="description" content="NEXUS GAMES: videojuegos, noticias, novedades y comunidad gaming.">
 <title>NEXUS GAMES | Ultimate Edition</title>
+
+<!-- GOOGLE ADSENSE -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5851294874737286"
+     crossorigin="anonymous"></script>
+
 <style>
 :root {
  --bg:#090909;--panel:#141414;--panel2:#1c1c1c;
@@ -133,56 +137,52 @@ footer{padding:35px 6%;border-top:1px solid var(--border);background:#101010;col
 </section>
 
 <section id="juegos">
- <div class="section-head">
-  <h2>CATÁLOGO <span>GAMING</span></h2>
-  <span class="muted" id="gameCount"></span>
- </div>
+ <div class="section-head"><h2>CATÁLOGO <span>GAMING</span></h2></div>
  <div class="tools">
-  <input id="search" placeholder="Buscar videojuego...">
+  <input id="search" placeholder="Buscar videojuegos...">
   <select id="category">
-   <option value="Todos">Todas las categorías</option>
+   <option value="">Todas las categorías</option>
    <option>Acción</option><option>Aventura</option><option>Disparos</option>
-   <option>Terror</option><option>Plataformas</option><option>Deportes</option>
-   <option>Estrategia</option>
+   <option>Terror</option><option>Plataformas</option><option>Deportes</option><option>Estrategia</option>
   </select>
   <select id="sort">
    <option value="default">Orden predeterminado</option>
-   <option value="az">Nombre A-Z</option>
+   <option value="name">Nombre A-Z</option>
    <option value="price">Precio menor</option>
   </select>
  </div>
- <div class="grid" id="games"></div>
+ <div class="grid" id="gamesGrid"></div>
 </section>
 
 <section id="favoritos">
  <div class="section-head"><h2>MIS <span>FAVORITOS</span></h2></div>
- <div class="grid" id="favorites"></div>
+ <div class="grid" id="favoritesGrid"></div>
 </section>
 
 <section id="noticias">
  <div class="section-head"><h2>ÚLTIMAS <span>NOTICIAS</span></h2></div>
- <div class="cards" id="news"></div>
+ <div class="cards" id="newsGrid"></div>
 </section>
 
 <section id="perfil">
  <div class="section-head"><h2>MI <span>PERFIL</span></h2></div>
  <div class="card">
-  <h3 id="profileName">Jugador NEXUS</h3>
-  <p>Nivel <strong id="level">1</strong> · Experiencia: <strong id="xp">0</strong> XP</p>
+  <h3 id="playerName">Jugador NEXUS</h3>
+  <p id="levelText">Nivel 1 · Experiencia: 0 XP</p>
   <div class="profilebar"><div id="xpBar"></div></div>
-  <p class="muted" id="xpNext">Te faltan 100 XP para el siguiente nivel.</p>
-  <button class="btn small" id="editName">Cambiar nombre</button>
+  <p id="nextLevel">Te faltan 100 XP para el siguiente nivel.</p>
+  <button class="btn small" id="changeName">Cambiar nombre</button>
   <h3>Logros</h3>
-  <div id="achievements" class="cards"></div>
+  <div id="achievements"></div>
  </div>
 </section>
 
 <section id="estadisticas">
  <div class="section-head"><h2>ESTADÍSTICAS <span>NEXUS</span></h2></div>
  <div class="stats">
-  <div class="stat"><strong id="totalGames">0</strong>Juegos en catálogo</div>
-  <div class="stat"><strong id="totalFavorites">0</strong>Favoritos guardados</div>
-  <div class="stat"><strong id="totalVisits">0</strong>Cargas en este navegador</div>
+  <div class="stat"><strong id="gameCount">0</strong>Juegos en catálogo</div>
+  <div class="stat"><strong id="favoriteCount">0</strong>Favoritos guardados</div>
+  <div class="stat"><strong id="loadCount">0</strong>Cargas en este navegador</div>
  </div>
  <p class="muted">Las estadísticas son locales: no representan las visitas globales de la página.</p>
 </section>
@@ -201,8 +201,8 @@ footer{padding:35px 6%;border-top:1px solid var(--border);background:#101010;col
  <div class="card">
   <h3>¿Querés colaborar con NEXUS GAMES?</h3>
   <p>Este espacio está destinado a futuras colaboraciones y propuestas comerciales relacionadas con videojuegos y tecnología.</p>
-  <p class="notice">La presencia de esta sección no significa que tengamos acuerdos comerciales ni publicidad activa.</p>
-  <a href="#contacto" class="btn">CONTACTAR</a>
+  <p class="muted">La presencia de esta sección no significa que tengamos acuerdos comerciales ni publicidad activa.</p>
+  <a class="btn" href="#contacto">CONTACTAR</a>
  </div>
 </section>
 
@@ -220,41 +220,35 @@ footer{padding:35px 6%;border-top:1px solid var(--border);background:#101010;col
 
 <section id="contacto">
  <div class="section-head"><h2>CONTACTO <span>NEXUS</span></h2></div>
- <form class="formbox" id="contactForm">
-  <input id="contactName" placeholder="Tu nombre" required>
-  <input id="contactEmail" type="email" placeholder="Tu correo electrónico" required>
-  <input id="contactSubject" placeholder="Asunto" required>
-  <textarea id="contactMessage" rows="5" placeholder="Escribí tu mensaje..." required></textarea>
-  <button class="btn" type="submit">PREPARAR CORREO</button>
+ <div class="formbox">
+  <input id="contactName" placeholder="Tu nombre">
+  <input id="contactEmail" type="email" placeholder="Tu correo">
+  <textarea id="contactMessage" rows="5" placeholder="Escribí tu mensaje"></textarea>
+  <button class="btn" id="sendMail">PREPARAR CORREO</button>
   <p class="muted">Se abrirá tu aplicación de correo. El mensaje no se envía automáticamente.</p>
- </form>
+ </div>
 </section>
 
-<section id="administracion">
+<section id="admin">
  <div class="section-head"><h2>PANEL DE <span>ADMINISTRACIÓN</span></h2></div>
- <div class="notice">Panel de demostración local. No tiene contraseña ni servidor: los cambios se guardan solamente en este navegador y no se publican para otros visitantes.</div>
- <div class="card" style="margin-top:15px">
+ <div class="card">
+  <div class="notice">Panel de demostración local. No tiene contraseña ni servidor: los cambios se guardan solamente en este navegador y no se publican para otros visitantes.</div>
   <h3>Agregar videojuego</h3>
-  <form id="addGameForm" class="formbox">
-   <input id="newTitle" placeholder="Nombre del juego" required>
-   <select id="newCategory">
-    <option>Acción</option><option>Aventura</option><option>Disparos</option>
-    <option>Terror</option><option>Plataformas</option><option>Deportes</option><option>Estrategia</option>
-   </select>
-   <input id="newPrice" type="number" min="0" placeholder="Precio de demostración" required>
-   <input id="newIcon" maxlength="5" placeholder="Símbolo o emoji (ej. 🎮)">
-   <textarea id="newDescription" placeholder="Descripción" rows="3"></textarea>
-   <button class="btn" type="submit">AGREGAR JUEGO</button>
-  </form>
-  <h3 style="margin-top:25px">Administrar catálogo</h3>
-  <div id="adminList"></div>
-  <button class="btn secondary" id="resetGames" style="margin-top:15px">Restaurar catálogo inicial</button>
-  <h3 style="margin-top:25px">Agregar noticia</h3>
-  <form id="addNewsForm" class="formbox">
-   <input id="newsTitle" placeholder="Título de noticia" required>
-   <textarea id="newsText" rows="3" placeholder="Texto de noticia" required></textarea>
-   <button class="btn" type="submit">PUBLICAR NOTICIA LOCAL</button>
-  </form>
+  <input id="newGameName" placeholder="Nombre del juego">
+  <input id="newGameDescription" placeholder="Descripción">
+  <input id="newGamePrice" type="number" placeholder="Precio">
+  <select id="newGameCategory">
+   <option>Acción</option><option>Aventura</option><option>Disparos</option>
+   <option>Terror</option><option>Plataformas</option><option>Deportes</option><option>Estrategia</option>
+  </select>
+  <button class="btn" id="addGame">AGREGAR JUEGO</button>
+  <h3>Administrar catálogo</h3>
+  <div id="adminGames"></div>
+  <button class="btn secondary" id="resetCatalog">Restaurar catálogo inicial</button>
+  <h3>Agregar noticia</h3>
+  <input id="newNewsTitle" placeholder="Título de noticia">
+  <textarea id="newNewsText" placeholder="Texto de noticia"></textarea>
+  <button class="btn" id="addNews">PUBLICAR NOTICIA LOCAL</button>
  </div>
 </section>
 </main>
@@ -267,166 +261,193 @@ footer{padding:35px 6%;border-top:1px solid var(--border);background:#101010;col
   <a href="#nosotros">Nosotros</a><a href="#privacidad">Privacidad</a>
   <a href="#anunciantes">Anunciantes</a><a href="#contacto">Contacto</a>
  </div>
- <p>© 2027 NEXUS GAMES. Proyecto independiente.</p>
+ © 2027 NEXUS GAMES. Proyecto independiente.
 </footer>
 
 <div class="modal-bg" id="modalBg">
  <div class="modal">
   <div class="modal-top"><h2 id="modalTitle">Juego</h2><button class="close" id="closeModal">×</button></div>
-  <div class="cover" id="modalCover"></div>
   <p id="modalDescription"></p>
-  <p id="modalCategory"></p>
-  <p id="modalPrice"></p>
-  <label for="rating">Tu puntuación:</label>
-  <select id="rating"><option value="0">Sin puntuación</option><option value="1">1 estrella</option><option value="2">2 estrellas</option><option value="3">3 estrellas</option><option value="4">4 estrellas</option><option value="5">5 estrellas</option></select>
-  <p id="ratingStatus" class="muted"></p>
-  <button class="btn" id="modalFavorite">♡ Favorito</button>
+  <p>Tu puntuación:</p>
+  <select id="rating">
+   <option value="0">Sin puntuación</option>
+   <option value="1">1 estrella</option><option value="2">2 estrellas</option>
+   <option value="3">3 estrellas</option><option value="4">4 estrellas</option>
+   <option value="5">5 estrellas</option>
+  </select>
+  <button class="btn" id="saveRating">Guardar puntuación</button>
+  <button class="btn secondary" id="modalFavorite">♡ Favorito</button>
  </div>
 </div>
 
 <script>
-const KEY="nexus_games_v7_data";
+const STORAGE_KEY="nexus_games_v7_data";
+
 const initialGames=[
- {id:1,title:"Grand Theft Auto V",category:"Acción",price:25,icon:"🚘",description:"Explorá una enorme ciudad en esta aventura de acción."},
- {id:2,title:"Half-Life",category:"Disparos",price:10,icon:"🔬",description:"Una aventura clásica de ciencia ficción."},
- {id:3,title:"Left 4 Dead 2",category:"Terror",price:15,icon:"🧟",description:"Sobreviví junto a tu equipo en esta aventura cooperativa."},
- {id:4,title:"Hollow Knight",category:"Plataformas",price:12,icon:"⚔️",description:"Explorá un misterioso reino subterráneo."},
- {id:5,title:"Minecraft",category:"Aventura",price:20,icon:"⛏️",description:"Construí, explorá y creá tu propio mundo."},
- {id:6,title:"FIFA 14",category:"Deportes",price:8,icon:"⚽",description:"Viví la emoción del fútbol."},
- {id:7,title:"Serious Sam",category:"Disparos",price:9,icon:"💥",description:"Acción frenética en una aventura de disparos."},
- {id:8,title:"Plants vs. Zombies",category:"Estrategia",price:7,icon:"🌻",description:"Defendé tu jardín con estrategia."},
- {id:9,title:"Portal 2",category:"Aventura",price:11,icon:"🌀",description:"Resolvé desafíos con portales."},
- {id:10,title:"Garry's Mod",category:"Acción",price:12,icon:"🛠️",description:"Experimentá y creá experiencias con físicas."},
- {id:11,title:"Resident Evil",category:"Terror",price:18,icon:"🧪",description:"Una aventura de misterio y supervivencia."},
- {id:12,title:"Rocket League",category:"Deportes",price:14,icon:"🚗",description:"Autos y fútbol en una competencia explosiva."},
- {id:13,title:"Terraria",category:"Aventura",price:9,icon:"🌳",description:"Exploración, construcción y aventura."},
- {id:14,title:"Counter-Strike",category:"Disparos",price:10,icon:"🎯",description:"Competencia táctica por equipos."},
- {id:15,title:"Celeste",category:"Plataformas",price:8,icon:"🏔️",description:"Una desafiante aventura de plataformas."},
- {id:16,title:"The Sims",category:"Estrategia",price:13,icon:"🏡",description:"Creá personajes y construí historias."},
- {id:17,title:"Need for Speed",category:"Acción",price:16,icon:"🏎️",description:"Carreras y velocidad."},
- {id:18,title:"Cuphead",category:"Plataformas",price:12,icon:"☕",description:"Una aventura de plataformas con estilo clásico."},
- {id:19,title:"Among Us",category:"Estrategia",price:5,icon:"🚀",description:"Descubrí quién es el impostor."},
- {id:20,title:"The Witcher 3",category:"Aventura",price:22,icon:"🐺",description:"Explorá un mundo de fantasía."}
+ {id:1,name:"Grand Theft Auto V",category:"Acción",price:25000,description:"Explorá Los Santos en una aventura de mundo abierto.",emoji:"🚗"},
+ {id:2,name:"Half-Life",category:"Disparos",price:5000,description:"Una aventura de ciencia ficción y acción.",emoji:"🔬"},
+ {id:3,name:"Left 4 Dead 2",category:"Terror",price:7000,description:"Sobreviví junto a tu equipo.",emoji:"🧟"},
+ {id:4,name:"Hollow Knight",category:"Plataformas",price:9000,description:"Explorá un misterioso reino subterráneo.",emoji:"⚔️"},
+ {id:5,name:"Minecraft",category:"Aventura",price:12000,description:"Construí y explorá mundos infinitos.",emoji:"⛏️"},
+ {id:6,name:"Serious Sam",category:"Disparos",price:6000,description:"Acción frenética contra enormes enemigos.",emoji:"💥"},
+ {id:7,name:"Plants vs. Zombies",category:"Estrategia",price:4000,description:"Defendé tu jardín con plantas.",emoji:"🌻"},
+ {id:8,name:"FIFA 14",category:"Deportes",price:3500,description:"Viví la emoción del fútbol.",emoji:"⚽"},
+ {id:9,name:"Portal 2",category:"Aventura",price:6500,description:"Resolvé ingeniosos desafíos.",emoji:"🌀"},
+ {id:10,name:"Counter-Strike",category:"Disparos",price:5000,description:"Competí en combates tácticos.",emoji:"🎯"},
+ {id:11,name:"Garry's Mod",category:"Aventura",price:8000,description:"Creá y experimentá sin límites.",emoji:"🛠️"},
+ {id:12,name:"Resident Evil 4",category:"Terror",price:11000,description:"Una aventura de supervivencia.",emoji:"🧟‍♂️"},
+ {id:13,name:"Terraria",category:"Aventura",price:5500,description:"Exploración, construcción y aventuras.",emoji:"🌎"},
+ {id:14,name:"Cuphead",category:"Plataformas",price:7500,description:"Desafíos inspirados en dibujos clásicos.",emoji:"☕"},
+ {id:15,name:"Need for Speed",category:"Acción",price:9000,description:"Carreras y velocidad.",emoji:"🏎️"},
+ {id:16,name:"Stardew Valley",category:"Aventura",price:8500,description:"Construí tu propia granja.",emoji:"🌱"},
+ {id:17,name:"Undertale",category:"Aventura",price:5000,description:"Una aventura llena de decisiones.",emoji:"❤️"},
+ {id:18,name:"Celeste",category:"Plataformas",price:6500,description:"Superá desafiantes niveles.",emoji:"🏔️"},
+ {id:19,name:"Age of Empires II",category:"Estrategia",price:10000,description:"Construí imperios y conquistá.",emoji:"🏰"},
+ {id:20,name:"Rocket League",category:"Deportes",price:9500,description:"Fútbol con autos.",emoji:"🚀"}
 ];
-const initialNews=[
- {id:1,title:"Bienvenido a NEXUS GAMES 7.0",text:"Nuestra nueva edición reúne catálogo, perfil, noticias y más herramientas en un solo lugar."},
- {id:2,title:"El universo gaming sigue creciendo",text:"Descubrí nuevos juegos, géneros y aventuras en nuestro catálogo."},
- {id:3,title:"Novedades de NEXUS",text:"Seguimos trabajando para mejorar la experiencia de nuestra comunidad."}
-];
-function fresh(){return {games:initialGames.map(x=>({...x})),news:initialNews.map(x=>({...x})),favorites:[],ratings:{},name:"Jugador NEXUS",xp:0,visits:0}}
-function load(){
- try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.games))return {...fresh(),...x}}
- catch(e){}
- return fresh();
+
+let data=loadData();
+let selectedGame=null;
+let loadCount=Number(localStorage.getItem("nexus_loads")||0)+1;
+localStorage.setItem("nexus_loads",loadCount);
+
+function loadData(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  return saved||{games:initialGames,news:[
+   {title:"Bienvenido a NEXUS GAMES",text:"Descubrí nuestro espacio dedicado al gaming."},
+   {title:"Explorá el catálogo",text:"Encontrá nuevas aventuras y juegos para disfrutar."}
+  ],favorites:[],ratings:{},name:"Jugador NEXUS",xp:0};
+ }catch(e){
+  return {games:initialGames,news:[],favorites:[],ratings:{},name:"Jugador NEXUS",xp:0};
+ }
 }
-let data=load();
-data.visits=(Number(data.visits)||0)+1;
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function saveData(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+function renderGames(){
+ let games=[...data.games];
+ const search=document.getElementById("search").value.toLowerCase();
+ const category=document.getElementById("category").value;
+ const sort=document.getElementById("sort").value;
+ games=games.filter(g=>(g.name.toLowerCase().includes(search)||g.description.toLowerCase().includes(search))&&(!category||g.category===category));
+ if(sort==="name")games.sort((a,b)=>a.name.localeCompare(b.name));
+ if(sort==="price")games.sort((a,b)=>a.price-b.price);
+ document.getElementById("gamesGrid").innerHTML=games.length?games.map(gameCard).join(""):'<div class="empty">No se encontraron juegos.</div>';
+ document.getElementById("favoritesGrid").innerHTML=data.favorites.length?data.games.filter(g=>data.favorites.includes(g.id)).map(gameCard).join(""):'<div class="empty">Todavía no tenés favoritos.</div>';
+ document.getElementById("gameCount").textContent=data.games.length;
+ document.getElementById("favoriteCount").textContent=data.favorites.length;
+ renderAdmin();
+}
 function gameCard(g){
  const fav=data.favorites.includes(g.id);
- return `<article class="game"><div class="cover"><span>${escapeHTML(g.icon||"🎮")}</span></div><div class="game-info">
- <span class="badge">${escapeHTML(g.category)}</span><h3>${escapeHTML(g.title)}</h3>
- <p>${escapeHTML(g.description||"Videojuego del catálogo NEXUS.")}</p>
- <div class="game-bottom"><span class="price">$${Number(g.price)||0} <small>demo</small></span>
- <div><button class="heart ${fav?"active":""}" data-fav="${g.id}" aria-label="Favorito">♥</button>
- <button class="btn small" data-open="${g.id}">VER</button></div></div></div></article>`;
-}
-function render(){
- const q=document.getElementById("search").value.toLowerCase();
- const cat=document.getElementById("category").value;
- let list=data.games.filter(g=>(g.title+" "+g.description).toLowerCase().includes(q)&&(cat==="Todos"||g.category===cat));
- if(document.getElementById("sort").value==="az")list.sort((a,b)=>a.title.localeCompare(b.title));
- if(document.getElementById("sort").value==="price")list.sort((a,b)=>a.price-b.price);
- document.getElementById("games").innerHTML=list.length?list.map(gameCard).join(""):'<div class="empty">No encontramos juegos.</div>';
- const favs=data.games.filter(g=>data.favorites.includes(g.id));
- document.getElementById("favorites").innerHTML=favs.length?favs.map(gameCard).join(""):'<div class="empty">Todavía no guardaste favoritos.</div>';
- document.getElementById("news").innerHTML=data.news.map(n=>`<article class="card"><span class="badge">NEXUS NEWS</span><h3>${escapeHTML(n.title)}</h3><p>${escapeHTML(n.text)}</p></article>`).join("");
- document.getElementById("gameCount").textContent=list.length+" juegos";
- document.getElementById("totalGames").textContent=data.games.length;
- document.getElementById("totalFavorites").textContent=data.favorites.length;
- document.getElementById("totalVisits").textContent=data.visits;
- document.getElementById("profileName").textContent=data.name;
- const level=Math.floor(data.xp/100)+1,progress=data.xp%100;
- document.getElementById("level").textContent=level;
- document.getElementById("xp").textContent=data.xp;
- document.getElementById("xpBar").style.width=progress+"%";
- document.getElementById("xpNext").textContent=(100-progress)+" XP para el siguiente nivel.";
- const achievements=[
- ["🎮","Primer explorador",data.games.length>0],
- ["❤️","Coleccionista",data.favorites.length>=3],
- ["⭐","Crítico gaming",Object.keys(data.ratings).length>=3],
- ["🏆","Nivel 5",level>=5]
- ];
- document.getElementById("achievements").innerHTML=achievements.map(a=>`<div class="card"><div class="symbol">${a[0]}</div><strong>${a[1]}</strong><p>${a[2]?"Logro desbloqueado":"Todavía bloqueado"}</p></div>`).join("");
- document.getElementById("adminList").innerHTML=data.games.map(g=>`<div class="admin-item"><span>${escapeHTML(g.title)}</span><button class="btn small secondary" data-delete="${g.id}">Eliminar</button></div>`).join("");
-}
-let currentGame=null;
-function openGame(id){
- currentGame=data.games.find(g=>g.id===id);if(!currentGame)return;
- document.getElementById("modalTitle").textContent=currentGame.title;
- document.getElementById("modalCover").textContent=currentGame.icon||"🎮";
- document.getElementById("modalDescription").textContent=currentGame.description;
- document.getElementById("modalCategory").textContent="Categoría: "+currentGame.category;
- document.getElementById("modalPrice").textContent="Precio de demostración: $"+currentGame.price;
- document.getElementById("rating").value=data.ratings[id]||0;
- document.getElementById("ratingStatus").textContent=data.ratings[id]?"Tu puntuación: "+data.ratings[id]+"/5":"Todavía no puntuaste este juego.";
- document.getElementById("modalFavorite").textContent=data.favorites.includes(id)?"♥ En favoritos":"♡ Agregar a favoritos";
- document.getElementById("modalBg").classList.add("show");
+ return `<article class="game">
+  <div class="cover"><span>${escapeHTML(g.emoji||"🎮")}</span></div>
+  <div class="game-info">
+   <span class="badge">${escapeHTML(g.category)}</span>
+   <h3>${escapeHTML(g.name)}</h3>
+   <p>${escapeHTML(g.description)}</p>
+   <div class="game-bottom">
+    <span class="price">$${Number(g.price).toLocaleString("es-AR")}</span>
+    <button class="heart ${fav?"active":""}" onclick="toggleFavorite(${g.id})" aria-label="Favorito">♥</button>
+   </div>
+   <button class="btn small" onclick="openGame(${g.id})">VER JUEGO</button>
+  </div>
+ </article>`;
 }
 function toggleFavorite(id){
  if(data.favorites.includes(id))data.favorites=data.favorites.filter(x=>x!==id);
  else{data.favorites.push(id);data.xp+=5}
- save();
- if(currentGame&&currentGame.id===id)document.getElementById("modalFavorite").textContent=data.favorites.includes(id)?"♥ En favoritos":"♡ Agregar a favoritos";
+ saveData();renderAll();
 }
-document.addEventListener("click",e=>{
- const f=e.target.closest("[data-fav]");if(f){toggleFavorite(Number(f.dataset.fav));return}
- const o=e.target.closest("[data-open]");if(o){openGame(Number(o.dataset.open));return}
- const d=e.target.closest("[data-delete]");if(d){
-  const id=Number(d.dataset.delete);
-  if(confirm("¿Eliminar este juego del catálogo local?")){
-   data.games=data.games.filter(g=>g.id!==id);data.favorites=data.favorites.filter(x=>x!==id);delete data.ratings[id];save();
-  }
- }
+function openGame(id){
+ selectedGame=data.games.find(g=>g.id===id);
+ if(!selectedGame)return;
+ document.getElementById("modalTitle").textContent=selectedGame.name;
+ document.getElementById("modalDescription").textContent=selectedGame.description+" Categoría: "+selectedGame.category+". Precio de demostración: $"+selectedGame.price+".";
+ document.getElementById("rating").value=data.ratings[id]||0;
+ document.getElementById("modalFavorite").textContent=data.favorites.includes(id)?"♥ En favoritos":"♡ Favorito";
+ document.getElementById("modalBg").classList.add("show");
+}
+function closeModal(){document.getElementById("modalBg").classList.remove("show")}
+function renderNews(){
+ document.getElementById("newsGrid").innerHTML=data.news.map(n=>`<article class="card"><div class="symbol">📰</div><h3>${escapeHTML(n.title)}</h3><p>${escapeHTML(n.text)}</p></article>`).join("");
+}
+function renderProfile(){
+ const level=Math.floor(data.xp/100)+1;
+ const current=data.xp%100;
+ document.getElementById("playerName").textContent=data.name;
+ document.getElementById("levelText").textContent=`Nivel ${level} · Experiencia: ${data.xp} XP`;
+ document.getElementById("xpBar").style.width=current+"%";
+ document.getElementById("nextLevel").textContent=`Te faltan ${100-current} XP para el siguiente nivel.`;
+ document.getElementById("achievements").innerHTML=[
+  data.favorites.length>=1?"🏆 Primer favorito":"🔒 Guardá tu primer favorito",
+  data.xp>=100?"⭐ Nivel 2 alcanzado":"🔒 Alcanzá 100 XP"
+ ].map(x=>`<p>${x}</p>`).join("");
+ document.getElementById("loadCount").textContent=loadCount;
+}
+function renderAdmin(){
+ document.getElementById("adminGames").innerHTML=data.games.map(g=>`<div class="admin-item"><span>${escapeHTML(g.name)}</span><button class="btn small" onclick="deleteGame(${g.id})">Eliminar</button></div>`).join("");
+}
+function deleteGame(id){
+ data.games=data.games.filter(g=>g.id!==id);
+ data.favorites=data.favorites.filter(x=>x!==id);
+ saveData();renderAll();
+}
+function renderAll(){renderGames();renderNews();renderProfile()}
+document.getElementById("search").addEventListener("input",renderGames);
+document.getElementById("category").addEventListener("change",renderGames);
+document.getElementById("sort").addEventListener("change",renderGames);
+document.getElementById("menuButton").addEventListener("click",()=>document.getElementById("nav").classList.toggle("open"));
+document.getElementById("nav").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
+document.getElementById("closeModal").addEventListener("click",closeModal);
+document.getElementById("modalBg").addEventListener("click",e=>{if(e.target.id==="modalBg")closeModal()});
+document.getElementById("modalFavorite").addEventListener("click",()=>{if(selectedGame){toggleFavorite(selectedGame.id);openGame(selectedGame.id)}});
+document.getElementById("saveRating").addEventListener("click",()=>{
+ if(!selectedGame)return;
+ const value=Number(document.getElementById("rating").value);
+ if(value)data.ratings[selectedGame.id]=value;
+ else delete data.ratings[selectedGame.id];
+ data.xp+=10;saveData();renderAll();alert("Puntuación guardada.");
 });
-document.getElementById("closeModal").onclick=()=>document.getElementById("modalBg").classList.remove("show");
-document.getElementById("modalBg").addEventListener("click",e=>{if(e.target.id==="modalBg")e.currentTarget.classList.remove("show")});
-document.getElementById("modalFavorite").onclick=()=>{if(currentGame)toggleFavorite(currentGame.id)};
-document.getElementById("rating").onchange=e=>{
- if(!currentGame)return;const n=Number(e.target.value);
- if(n===0)delete data.ratings[currentGame.id];else{data.ratings[currentGame.id]=n;data.xp+=3}
- save();document.getElementById("ratingStatus").textContent=n?"Tu puntuación: "+n+"/5":"Todavía no puntuaste este juego.";
-};
-["search","category","sort"].forEach(id=>document.getElementById(id).addEventListener("input",render));
-document.getElementById("editName").onclick=()=>{
+document.getElementById("changeName").addEventListener("click",()=>{
  const name=prompt("Escribí tu nombre de jugador:",data.name);
- if(name&&name.trim()){data.name=name.trim().slice(0,30);save()}
-};
-document.getElementById("addGameForm").onsubmit=e=>{
- e.preventDefault();
- data.games.push({id:Date.now(),title:document.getElementById("newTitle").value.trim(),category:document.getElementById("newCategory").value,price:Number(document.getElementById("newPrice").value)||0,icon:document.getElementById("newIcon").value.trim()||"🎮",description:document.getElementById("newDescription").value.trim()});
- data.xp+=10;e.target.reset();save();alert("Juego agregado en este navegador.");
-};
-document.getElementById("resetGames").onclick=()=>{
- if(confirm("¿Restaurar el catálogo inicial? Se perderán los juegos agregados localmente.")){
-  data.games=initialGames.map(g=>({...g}));data.favorites=[];data.ratings={};save();
- }
-};
-document.getElementById("addNewsForm").onsubmit=e=>{
- e.preventDefault();
- data.news.unshift({id:Date.now(),title:document.getElementById("newsTitle").value.trim(),text:document.getElementById("newsText").value.trim()});
- e.target.reset();save();alert("Noticia agregada localmente.");
-};
-document.getElementById("contactForm").onsubmit=e=>{
- e.preventDefault();
- const subject=document.getElementById("contactSubject").value;
- const body="Nombre: "+document.getElementById("contactName").value+"\nCorreo: "+document.getElementById("contactEmail").value+"\n\n"+document.getElementById("contactMessage").value;
- location.href="mailto:boemisanti5@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-};
-document.getElementById("menuButton").onclick=()=>document.getElementById("nav").classList.toggle("open");
-document.querySelectorAll("#nav a").forEach(a=>a.onclick=()=>document.getElementById("nav").classList.remove("open"));
-render();
+ if(name&&name.trim()){data.name=name.trim().slice(0,30);saveData();renderProfile()}
+});
+document.getElementById("addGame").addEventListener("click",()=>{
+ const name=document.getElementById("newGameName").value.trim();
+ const description=document.getElementById("newGameDescription").value.trim();
+ const price=Number(document.getElementById("newGamePrice").value);
+ const category=document.getElementById("newGameCategory").value;
+ if(!name||!description||!Number.isFinite(price)||price<0){alert("Completá nombre, descripción y precio válido.");return}
+ data.games.push({id:Date.now(),name,description,price,category,emoji:"🎮"});
+ saveData();renderAll();
+ document.getElementById("newGameName").value="";
+ document.getElementById("newGameDescription").value="";
+ document.getElementById("newGamePrice").value="";
+});
+document.getElementById("resetCatalog").addEventListener("click",()=>{
+ if(confirm("¿Restaurar el catálogo inicial?")){data.games=initialGames;data.favorites=[];saveData();renderAll()}
+});
+document.getElementById("addNews").addEventListener("click",()=>{
+ const title=document.getElementById("newNewsTitle").value.trim();
+ const text=document.getElementById("newNewsText").value.trim();
+ if(!title||!text){alert("Completá el título y el texto.");return}
+ data.news.unshift({title,text});saveData();renderNews();
+ document.getElementById("newNewsTitle").value="";
+ document.getElementById("newNewsText").value="";
+});
+document.getElementById("sendMail").addEventListener("click",()=>{
+ const name=document.getElementById("contactName").value.trim();
+ const email=document.getElementById("contactEmail").value.trim();
+ const message=document.getElementById("contactMessage").value.trim();
+ if(!name||!email||!message){alert("Completá todos los campos.");return}
+ const subject=encodeURIComponent("Consulta desde NEXUS GAMES");
+ const body=encodeURIComponent(`Nombre: ${name}\nCorreo: ${email}\n\n${message}`);
+ location.href=`mailto:boemisanti5@gmail.com?subject=${subject}&body=${body}`;
+});
+renderAll();
 </script>
 </body>
 </html>
